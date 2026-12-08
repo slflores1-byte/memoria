@@ -1,270 +1,152 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Memoria de cartas</title>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="css/styles.css" rel="stylesheet">
 </head>
+
 <body class="mem-body">
+
+    <!-- Menú de navegación -->
     <nav class="navbar navbar-expand-md bg-white px-3">
         <div class="container-fluid">
+
             <a class="navbar-brand fw-bold mem-texto-oscuro d-flex align-items-center" href="index.html">
-                <svg class="logo-icon me-2" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10"/></svg>JuegosYa
+                <svg class="logo-icon me-2" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                    <rect width="32" height="32" rx="10"/>
+                </svg>
+                JuegosYa
             </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+
+            <button class="navbar-toggler border-0" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu"
+                aria-controls="menu"
+                aria-expanded="false"
+                aria-label="Abrir menú">
+
                 <span class="navbar-toggler-icon"></span>
             </button>
+
             <div class="collapse navbar-collapse justify-content-end" id="menu">
                 <ul class="navbar-nav">
-                    <li class="nav-item"><a class="nav-link mem-link" href="index.html">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link mem-link mem-link-activo fw-bold text-decoration-underline" href="memoria.html">Memoria</a></li>
-                    <li class="nav-item"><a class="nav-link mem-link" href="atrapa.html">Atrapa</a></li>
-                    <li class="nav-item"><a class="nav-link mem-link" href="index.html#registro">Registro</a></li>
+
+                    <li class="nav-item">
+                        <a class="nav-link mem-link" href="index.html">Inicio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link mem-link mem-link-activo fw-bold text-decoration-underline"
+                            href="memoria.html">Memoria</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link mem-link" href="atrapa.html">Atrapa</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link mem-link" href="index.html#registro">Registro</a>
+                    </li>
+
                 </ul>
             </div>
         </div>
     </nav>
 
+    <!-- Contenido principal -->
     <main class="container py-4">
+
         <div class="row g-4 justify-content-center">
+
+            <!-- Juego de memoria -->
             <section class="col-12 col-xl-6">
-                <h1 class="fw-bold mem-texto-oscuro mb-1">Memoria de cartas</h1>
-                <p class="mem-texto-oscuro small">Voltea dos cartas por turno y encuentra todas las parejas.</p>
+
+                <h1 class="fw-bold mem-texto-oscuro mb-1">
+                    Memoria de cartas
+                </h1>
+
+                <p class="mem-texto-oscuro small">
+                    Voltea dos cartas por turno y encuentra todas las parejas.
+                </p>
+
+                <!-- Información del juego -->
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-                    <span class="mem-pildora d-inline-block rounded-4 px-3 py-2">Intentos <strong id="intentos">0</strong></span>
-                    <span class="mem-pildora d-inline-block rounded-4 px-3 py-2">Tiempo <strong id="tiempo">00:00</strong></span>
-                    <span class="mem-pildora d-inline-block rounded-4 px-3 py-2">Puntos ⭐ <strong id="puntos">0</strong></span>
-                    <button type="button" id="btnNuevo" class="btn btn-sm mem-btn-nuevo rounded-pill px-3">Nuevo juego</button>
+
+                    <span class="mem-pildora d-inline-block rounded-4 px-3 py-2">
+                        Intentos <strong id="intentos">0</strong>
+                    </span>
+
+                    <span class="mem-pildora d-inline-block rounded-4 px-3 py-2">
+                        Tiempo <strong id="tiempo">00:00</strong>
+                    </span>
+
+                    <span class="mem-pildora d-inline-block rounded-4 px-3 py-2">
+                        Puntos ⭐ <strong id="puntos">0</strong>
+                    </span>
+
+                    <button type="button" id="btnNuevo"
+                        class="btn btn-sm mem-btn-nuevo rounded-pill px-3">
+                        Nuevo juego
+                    </button>
+
                 </div>
+
+                <!-- Tablero de cartas -->
                 <div id="tablero" class="row row-cols-4 g-2 g-md-3"></div>
+
             </section>
+
+            <!-- Resultado del juego -->
             <aside class="col-12 col-xl-4">
-                <div id="resultado" class="mem-resultado rounded-4 p-4 text-white text-center d-none">
+
+                <div id="resultado"
+                    class="mem-resultado rounded-4 p-4 text-white text-center d-none">
+
                     <div class="display-3 mb-1" id="resEmoji">🏆</div>
-                    <h2 class="h3 fw-bold mb-1" id="resTitulo">¡Misión cumplida!</h2>
+
+                    <h2 class="h3 fw-bold mb-1" id="resTitulo">
+                        ¡Misión cumplida!
+                    </h2>
+
                     <p class="mb-3" id="resFrase"></p>
 
-                    <p class="mb-0 small text-uppercase">Lo lograste en un tiempo de</p>
-                    <p class="display-5 fw-bold mb-3" id="resTiempo">00:00</p>
+                    <p class="mb-0 small text-uppercase">
+                        Lo lograste en un tiempo de
+                    </p>
+
+                    <p class="display-5 fw-bold mb-3" id="resTiempo">
+                        00:00
+                    </p>
 
                     <div class="d-flex justify-content-center flex-wrap gap-2 mb-3">
+
                         <span class="badge rounded-pill mem-insignia" id="resIntentos"></span>
+
                         <span class="badge rounded-pill mem-insignia" id="resPuntos"></span>
+
                     </div>
 
                     <div class="fs-2 mb-3" id="resEstrellas"></div>
 
-                    <button type="button" id="btnOtra" class="btn mem-btn-coral rounded-pill fw-bold w-100">Jugar otra vez</button>
+                    <button type="button" id="btnOtra"
+                        class="btn mem-btn-coral rounded-pill fw-bold w-100">
+                        Jugar otra vez
+                    </button>
+
                 </div>
+
             </aside>
+
         </div>
     </main>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Imagenes
-        const imagenes = [
-            "img/carta1.png", "img/carta2.png",
-            "img/carta3.png", "img/carta4.png",
-            "img/carta5.png", "img/carta6.png",
-            "img/carta7.png", "img/carta8.png"
-        ];
+    <script src="js/app.js"></script>
 
-        const reverso = "img/reverso.png";
-        const tablero = document.getElementById("tablero");
-        const intentosTxt = document.getElementById("intentos");
-        const tiempoTxt = document.getElementById("tiempo");
-        const puntosTxt = document.getElementById("puntos");
-        const resultado = document.getElementById("resultado");
-
-        const resEmoji = document.getElementById("resEmoji");
-        const resTitulo = document.getElementById("resTitulo");
-        const resFrase = document.getElementById("resFrase");
-        const resTiempo = document.getElementById("resTiempo");
-        const resIntentos = document.getElementById("resIntentos");
-        const resPuntos = document.getElementById("resPuntos");
-        const resEstrellas = document.getElementById("resEstrellas");
-
-        let cartas = [];
-        let primera = null;
-        let bloqueado = false;
-        let intentos = 0;
-        let encontradas = 0;
-        let segundos = 0;
-        let puntos = 0;
-        let reloj = null;
-        let terminado = false;
-
-        // Formato del tiempo
-        function formatoTiempo(s) {
-            let min = Math.floor(s / 60);
-            let seg = s % 60;
-
-            if (min < 10) {
-                min = "0" + min;
-            }
-            if (seg < 10) {
-                seg = "0" + seg;
-            }
-            return min + ":" + seg;
-        }
-
-        // Mezclar cartas
-        function mezclar(lista) {
-            for (let i = lista.length - 1; i > 0; i--) {
-                let j = Math.floor(Math.random() * (i + 1));
-                [lista[i], lista[j]] = [lista[j], lista[i]];
-            }
-        }
-
-        // Iniciar juego
-        function iniciar() {
-            clearInterval(reloj);
-            segundos = 0;
-            intentos = 0;
-            encontradas = 0;
-            puntos = 0;
-            primera = null;
-            bloqueado = false;
-            terminado = false;
-            reloj = null;
-
-            intentosTxt.textContent = 0;
-            tiempoTxt.textContent = "00:00";
-            puntosTxt.textContent = 0;
-            resultado.classList.add("d-none");
-
-            cartas = [];
-            for (let i = 0; i < imagenes.length; i++) {
-                cartas.push({ pareja: i, encontrada: false });
-                cartas.push({ pareja: i, encontrada: false });
-            }
-
-            mezclar(cartas);
-            tablero.innerHTML = "";
-
-            for (let i = 0; i < cartas.length; i++) {
-                let col = document.createElement("div");
-                col.className = "col";
-                col.innerHTML =
-                    '<div class="ratio ratio-1x1 mem-carta border border-3 rounded-3 overflow-hidden" role="button" id="carta' + i + '" onclick="voltear(' + i + ')">' +
-                    '<img src="' + reverso + '" class="object-fit-cover" alt="Carta">' +
-                    '</div>';
-                tablero.appendChild(col);
-            }
-        }
-
-        // Mostrar imagen
-        function mostrar(i, frente) {
-            let img = document.querySelector("#carta" + i + " img");
-
-            if (frente) {
-                img.src = imagenes[cartas[i].pareja];
-            } else {
-                img.src = reverso;
-            }
-        }
-
-        // Voltear cartas
-        function voltear(i) {
-            if (bloqueado || terminado || cartas[i].encontrada || i === primera) {
-                return;
-            }
-
-            // Iniciar tiempo
-            if (reloj === null) {
-                reloj = setInterval(function () {
-                    segundos++;
-                    tiempoTxt.textContent = formatoTiempo(segundos);
-                }, 1000);
-            }
-
-            mostrar(i, true);
-
-            if (primera === null) {
-                primera = i;
-                return;
-            }
-
-            intentos++;
-            intentosTxt.textContent = intentos;
-
-            if (cartas[primera].pareja === cartas[i].pareja) {
-                cartas[primera].encontrada = true;
-                cartas[i].encontrada = true;
-
-                document.getElementById("carta" + primera).classList.add("mem-acierto");
-                document.getElementById("carta" + i).classList.add("mem-acierto");
-
-                // 10 puntos por cada pareja correcta
-                puntos += 10;
-                puntosTxt.textContent = puntos;
-
-                encontradas++;
-                primera = null;
-
-                if (encontradas === imagenes.length) {
-                    ganar();
-                }
-            } else {
-                bloqueado = true;
-                let anterior = primera;
-
-                setTimeout(function () {
-                    mostrar(anterior, false);
-                    mostrar(i, false);
-                    primera = null;
-                    bloqueado = false;
-                }, 800);
-            }
-        }
-
-        // Ganar juego
-        function ganar() {
-            clearInterval(reloj);
-            terminado = true;
-
-            // Nivel según los intentos (el mínimo posible es 8)
-            let emoji, titulo, frase, estrellas;
-
-            if (intentos <= 14) {
-                emoji = "🐘";
-                titulo = "¡Memoria de elefante!";
-                frase = "Casi no fallaste. Eres una máquina de recordar.";
-                estrellas = "⭐⭐⭐";
-            } else if (intentos <= 20) {
-                emoji = "🦊";
-                titulo = "¡Mente de zorro!";
-                frase = "Rápido y astuto, tu memoria va muy bien.";
-                estrellas = "⭐⭐🌑";
-            } else {
-                emoji = "🐢";
-                titulo = "¡Lo lograste!";
-                frase = "Poco a poco y sin rendirte. ¡Así se gana!";
-                estrellas = "⭐🌑🌑";
-            }
-
-            resEmoji.textContent = emoji;
-            resTitulo.textContent = titulo;
-            resFrase.textContent = frase;
-            resTiempo.textContent = formatoTiempo(segundos);
-            resIntentos.textContent = "🎯 " + intentos + " intentos";
-            resPuntos.textContent = "⭐ " + puntos + " puntos";
-            resEstrellas.textContent = estrellas;
-
-            resultado.classList.remove("d-none");
-        }
-
-        // Nuevo juego
-        document.getElementById("btnNuevo").addEventListener("click", iniciar);
-
-        // Jugar otra vez
-        document.getElementById("btnOtra").addEventListener("click", iniciar);
-
-        iniciar();
-    </script>
 </body>
 </html>
