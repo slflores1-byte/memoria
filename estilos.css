@@ -1,0 +1,42 @@
+:root{
+  --bg:#E6E6FA; --ink:#1E1B4B; --violet:#9B8CFF; --peri:#C5CBFF;
+  --blue:#3F6FE0; --indigo:#4B3FD6; --white:#fff; --soft:#F4F2FF; --line:#B9B5E0;
+
+  --bs-body-font-family:'Space Grotesk',Arial,sans-serif;
+  --bs-body-bg:var(--bg);
+  --bs-body-color:var(--ink);
+}
+body,.mem-body{background-color:var(--bg);color:var(--ink);font-family:'Space Grotesk',Arial,sans-serif}
+.mem-texto-oscuro{color:var(--ink)}
+
+/* Botones */
+.mem-btn-coral{
+  --bs-btn-color:var(--ink); --bs-btn-bg:var(--violet); --bs-btn-border-color:var(--violet);
+  --bs-btn-hover-color:var(--ink); --bs-btn-hover-bg:var(--peri); --bs-btn-hover-border-color:var(--peri);
+  --bs-btn-active-color:var(--ink); --bs-btn-active-bg:var(--peri); --bs-btn-active-border-color:var(--peri);
+  --bs-btn-disabled-color:var(--ink); --bs-btn-disabled-bg:var(--peri); --bs-btn-disabled-border-color:var(--peri);
+  --bs-btn-focus-shadow-rgb:155,140,255;
+}
+.mem-btn-nuevo{
+  --bs-btn-color:#fff; --bs-btn-bg:var(--indigo); --bs-btn-border-color:var(--indigo);
+  --bs-btn-hover-color:#fff; --bs-btn-hover-bg:var(--blue); --bs-btn-hover-border-color:var(--blue);
+  --bs-btn-active-color:#fff; --bs-btn-active-bg:var(--blue); --bs-btn-active-border-color:var(--blue);
+  --bs-btn-focus-shadow-rgb:75,63,214;
+}
+
+/* Memoria */
+.mem-pildora{background-color:var(--white);color:var(--ink)}
+.mem-carta{background-color:var(--white);border-color:var(--line)!important;transition:transform .15s}
+.mem-carta:hover{transform:scale(1.03)}
+.mem-acierto{border-color:var(--indigo)!important;background-color:var(--peri)}
+.mem-resultado{background-color:var(--ink)}
+.mem-insignia{background-color:var(--peri);color:var(--ink)}
+
+/* Mensaje de estado */
+.mem-mensaje{background-color:var(--soft);color:var(--ink);border:2px solid var(--line);font-weight:500}
+.mem-mensaje.ok{background-color:var(--peri);border-color:var(--indigo)}
+.mem-mensaje.error{background-color:#FBE3E1;border-color:#B3261E;color:#7A1710}
+
+@media (prefers-reduced-motion:reduce){
+  .mem-carta{transition:none}
+}
